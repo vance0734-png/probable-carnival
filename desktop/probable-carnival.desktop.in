@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Probable Carnival
+Comment=Open the Probable Carnival project folder
+Exec=xdg-open "@PROJECT_ROOT@"
+Icon=probable-carnival
+Terminal=false
+Categories=Development;
+StartupNotify=false
