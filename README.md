@@ -13,8 +13,7 @@ The installer adds:
 
 - an application launcher at `~/.local/share/applications/probable-carnival.desktop`
 - an icon at `~/.local/share/icons/hicolor/scalable/apps/probable-carnival.svg`
-- a desktop shortcut at `~/Desktop/probable-carnival.desktop`, when the Desktop
-  folder exists
+- a desktop shortcut at `~/Desktop/probable-carnival.desktop`
 
 After installation, look for **Probable Carnival** in your application launcher
 or on your desktop.

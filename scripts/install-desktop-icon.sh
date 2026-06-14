@@ -39,12 +39,7 @@ desktop_directory() {
     fi
   fi
 
-  if [[ -d "$HOME/Desktop" ]]; then
-    printf '%s\n' "$HOME/Desktop"
-    return 0
-  fi
-
-  return 1
+  printf '%s\n' "$HOME/Desktop"
 }
 
 if [[ ! -f "$ICON_SOURCE" ]]; then
@@ -73,20 +68,16 @@ if command -v gtk-update-icon-cache >/dev/null 2>&1; then
   gtk-update-icon-cache -q "$DATA_HOME/icons/hicolor" >/dev/null 2>&1 || true
 fi
 
-if desktop_dir="$(desktop_directory)"; then
-  if [[ -d "$desktop_dir" ]]; then
-    desktop_shortcut="$desktop_dir/$APP_ID.desktop"
-    install -m 0755 "$DESKTOP_FILE" "$desktop_shortcut"
+desktop_dir="$(desktop_directory)"
+mkdir -p "$desktop_dir"
+desktop_shortcut="$desktop_dir/$APP_ID.desktop"
+install -m 0755 "$DESKTOP_FILE" "$desktop_shortcut"
 
-    if command -v gio >/dev/null 2>&1; then
-      gio set "$desktop_shortcut" metadata::trusted true >/dev/null 2>&1 || true
-    fi
-
-    printf 'Desktop shortcut installed: %s\n' "$desktop_shortcut"
-  else
-    printf 'Desktop directory does not exist, skipping desktop shortcut: %s\n' "$desktop_dir"
-  fi
+if command -v gio >/dev/null 2>&1; then
+  gio set "$desktop_shortcut" metadata::trusted true >/dev/null 2>&1 || true
 fi
+
+printf 'Desktop shortcut installed: %s\n' "$desktop_shortcut"
 
 printf '%s launcher installed: %s\n' "$APP_NAME" "$DESKTOP_FILE"
 printf 'Icon installed: %s\n' "$ICON_DIR/$APP_ID.svg"
